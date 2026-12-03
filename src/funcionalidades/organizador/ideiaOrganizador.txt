@@ -1,0 +1,9 @@
+Aqui deve ficar o organizador customizado, ondeo próprio usuário vai pegar
+as tarefas e poder modificar seu tamanho e horário.
+
+Essas mudanças tabém devem afetar os pontos das tarefas alteradas.
+
+TALVEZ SEJA UMA BOA IDEIA QUE FAÇAMOS ESSE PRIMEIRO QUE O AUTOMÁTICO
+
+É INTERESSANTE QUE NISSO E NO PREENCHEDOR AUTOMÁTICO COLOQUEMOS UMA INTERFACE, JÁ
+QUE ELA É NECESSÁRIA NAS ESPECIFICAÇÕES DO PROJETO
