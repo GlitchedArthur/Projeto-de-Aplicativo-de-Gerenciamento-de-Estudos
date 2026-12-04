@@ -1,3 +1,4 @@
+import dados.Config;
 import grafico.JanelaPrincipal; // Isso importa a classe "JanelaPrincipal, em "grafico"
 
 /*
@@ -15,6 +16,9 @@ import grafico.JanelaPrincipal; // Isso importa a classe "JanelaPrincipal, em "g
 public class App {
 
     public static void main(String[] args) throws Exception {
+
+        // Leia os comentários do construtor da classe para entender a importância dele aqui.
+        Config config = new Config();
 
         System.out.println("Hello, World!");
 
