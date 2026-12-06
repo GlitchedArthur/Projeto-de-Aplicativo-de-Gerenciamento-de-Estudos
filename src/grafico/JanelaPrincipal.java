@@ -1,5 +1,7 @@
 package grafico;
 
+import dados.Config;
+
 import javax.swing.*;
 import java.awt.*;
 
@@ -19,7 +21,8 @@ public class JanelaPrincipal extends JFrame {
         Dentro do construtor da classe da janela é onde setamos tudo da janela!
      */
     public JanelaPrincipal() {
-        super("Titulo Placeholder");
+
+        super("Projeto de Aplicativo de Gerenciamento de Estudos");
         this.setLayout(new BorderLayout());
 
         /*
@@ -39,6 +42,39 @@ public class JanelaPrincipal extends JFrame {
             }
         }
         catch (Exception e) {}
+
+
+        //***************** Essa parte cria o topo da tela. *************************//
+        JPanel topo = new JPanel();
+
+        JLabel tituloTopo = new JLabel();
+        tituloTopo.setFont(new Font("Comic Sans", Font.BOLD, 35));
+
+        topo.add(tituloTopo);
+        this.add(BorderLayout.NORTH, topo);
+
+        // IMCOMPLETO.
+        switch (Config.estadoAtual)
+        {
+            case 0:
+                int randomizaTitulo = (int)(Math.random() * 3);
+                switch (randomizaTitulo)
+                {
+                    case 0: tituloTopo.setText("Vamos começar, " + Config.usuario + "?"); break;
+                    case 1: tituloTopo.setText("Quais as matérias da semana, " + Config.usuario + "?"); break;
+                    case 2: tituloTopo.setText("É só colocar aqui que eu organizo tudo, " + Config.usuario + "!"); break;
+                }
+                break;
+
+            case 1: break;
+
+            case 2: break;
+
+            case 3: break;
+
+            case 4: break;
+        }
+        //***************************************************************************//
 
         this.setVisible(true);
         this.setSize(960,600);

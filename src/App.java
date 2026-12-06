@@ -15,12 +15,10 @@ import grafico.JanelaPrincipal; // Isso importa a classe "JanelaPrincipal, em "g
 
 public class App {
 
-    public static void main(String[] args) throws Exception {
+    public static void main(String[] args) {
 
         // Leia os comentários do construtor da classe para entender a importância dele aqui.
         Config config = new Config();
-
-        System.out.println("Hello, World!");
 
         JanelaPrincipal janelaPrincipal = new JanelaPrincipal();
     }

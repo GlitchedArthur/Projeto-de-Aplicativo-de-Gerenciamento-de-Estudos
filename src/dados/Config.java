@@ -5,19 +5,27 @@ package dados;
     AS VARIÁVEIS DEVEM SER ESTÁTICAS. NÃO FAZ SENTIDO OS VALORES
     SEREM DIFERENTES PARA DIFERENTES OBJETOS.
 
-    É interessante que essas variáveis não tenham encapstulamento, pois
+    É interessante que essas variáveis não tenham encapsulamento, pois
     essa classe não precisa ser instanciada, já que todos os seus atributos são
     estáticos.
+
+    Mesmo não sendo necessário instanciar, ela é instanciada para ativar o
+    construtor.
 
     ESTÁ IMCOMPLETO
 */
 
-import java.io.File;
-import java.io.FileNotFoundException;
+import exceptions.ConfigSaveFailedException;
+
+import javax.swing.*;
+import java.io.*;
 import java.util.NoSuchElementException;
 import java.util.Scanner;
 
 public class Config {
+
+    // Esse é o arquivo config.csv.
+    File configCSV = new File("src/dados/config.csv");
 
     /*
        Esse é o nome do usuário. Se não houver, será considerado
@@ -50,14 +58,35 @@ public class Config {
 
     static public int pontuacao, metaPontos;
 
-    // INCOMPLETO.
-    // AQUI DEVE PREENCHER OS VALORES DAS VARIÁVEIS.
+    /*
+        Dentro do construtor da classe, todas as variáveis devem ser carregadas
+        do CSV. Se não houver nenhum nome de usuário no CSV, ele irá chamar o métod0
+        que irá pedir o nome do usuário.
+     */
     public Config() {
-        try (Scanner leitorConfig = new Scanner(new File("src/dados/config.csv")))
+        try (Scanner leitorConfig = new Scanner(configCSV))
         {
             leitorConfig.nextLine();
 
-            usuario = leitorConfig.nextLine().split(",")[0];
+            String[] dadosConfig = leitorConfig.nextLine().split(",");
+
+            usuario = dadosConfig[0];
+
+            estadoAtual = Integer.parseInt(dadosConfig[1]);
+
+            maximoHorasSeguidas = Integer.parseInt(dadosConfig[2]);
+
+            pausaPorMaterias = Integer.parseInt(dadosConfig[3]);
+
+            rigidez = Integer.parseInt(dadosConfig[4]);
+
+            pontuacao = Integer.parseInt(dadosConfig[5]);
+
+            metaPontos = Integer.parseInt(dadosConfig[6]);
+
+            leitorConfig.close();
+
+            if (usuario.isEmpty()) pedirNomeUsuarioNovo(); // Verifica se é um usuário novo.
         }
         catch (FileNotFoundException e)
         {
@@ -65,7 +94,83 @@ public class Config {
         }
         catch (NoSuchElementException e)
         {
-            System.out.println("leu ruim");
+            System.out.println("erro leitura");
         }
+    }
+
+    /*
+        !!!  !ATENÇÃO!  !!!
+
+        Toda vez que um valor de Config for alterado, esse métod0 deve ser chamado!!!
+
+        Ele atualiza os valores de Config no config.csv.
+
+        Como pode ver, ele pega todos os dados em duas linhas, deleta o arquivo original
+        e cria um novo de mesmo nome e com os dados atualizados. Praticamente tod0 sistema
+        de salvar dados funciona assim.
+     */
+    public void salvarConfigCSV() {
+        try (Scanner leitorConfig = new Scanner(configCSV))
+        {
+            String linha1 = leitorConfig.nextLine();
+            String linha2 = String.join(",", usuario, Integer.toString(estadoAtual), Integer.toString(maximoHorasSeguidas),
+                                        Integer.toString(pausaPorMaterias), Integer.toString(rigidez), Integer.toString(pontuacao),
+                                        Integer.toString(metaPontos));
+
+            leitorConfig.close(); // OBRIGATÓRIO. Caso contrário, config.csv não pode ser deletado.
+
+            // Se algum desses if ativar, provavelmente o config.csv foi deletado.
+            if (!configCSV.delete()) throw new ConfigSaveFailedException();
+            if (!configCSV.createNewFile()) throw new ConfigSaveFailedException();
+
+            BufferedWriter recriadorConfig = new BufferedWriter(new FileWriter(configCSV));
+
+            recriadorConfig.write(linha1);
+            recriadorConfig.newLine();
+            recriadorConfig.write(linha2);
+
+            recriadorConfig.close(); // TAMBÉM OBRIGATÓRIO.
+        }
+        catch (FileNotFoundException e)
+        {
+            System.out.println("Erro ler arq save");
+        }
+        catch (IOException e)
+        {
+            System.out.println("Erro entrada e saida save");
+        }
+        catch (ConfigSaveFailedException e)
+        {
+            System.out.println("Erro reescrever save");
+        }
+    }
+
+    /*
+        Esse métod0 é chamado caso o nome lido na inicialização seja vazio.
+     */
+    public void pedirNomeUsuarioNovo() {
+
+        usuario = JOptionPane.showInputDialog(null, "SEJA BEM VINDO AO PAGE!\n\nPara começarmos, digite o seu nome.");
+
+        if (usuario.indexOf(',') != -1) // Se o nome tiver virgulas, vai quebrar o sistema de leitura na inicialização.
+        {
+            JOptionPane.showMessageDialog(null, "O nome não pode conter vírgulas.");
+            pedirNomeUsuarioNovo();
+            return;
+        }
+        else if (usuario.length() > 10)
+        {
+            JOptionPane.showMessageDialog(null, "O nome deve ter no máximo 10 caracteres.");
+            pedirNomeUsuarioNovo();
+            return;
+        }
+        else if (usuario.isEmpty()) // Como o nome estar vazio é o que ativa pedir o nome, ele não pode ser vazio depois disso.
+        {
+            JOptionPane.showMessageDialog(null, "O nome não pode estar vazio.");
+            pedirNomeUsuarioNovo();
+            return;
+        }
+
+        salvarConfigCSV();
     }
 }
