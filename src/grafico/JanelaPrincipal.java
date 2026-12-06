@@ -41,7 +41,10 @@ public class JanelaPrincipal extends JFrame {
                 }
             }
         }
-        catch (Exception e) {}
+        catch (Exception e)
+        {
+            System.out.println("Erro no LockAndFeel");
+        }
 
 
         //***************** Essa parte cria o topo da tela. *************************//
@@ -53,11 +56,12 @@ public class JanelaPrincipal extends JFrame {
         topo.add(tituloTopo);
         this.add(BorderLayout.NORTH, topo);
 
-        // IMCOMPLETO.
+        // Essa parte decide o que vai aparecer no topo, dependendo do estado atual do usuário.
+        int randomizaTitulo;
         switch (Config.estadoAtual)
         {
             case 0:
-                int randomizaTitulo = (int)(Math.random() * 3);
+                randomizaTitulo = (int)(Math.random() * 3);
                 switch (randomizaTitulo)
                 {
                     case 0: tituloTopo.setText("Vamos começar, " + Config.usuario + "?"); break;
@@ -66,13 +70,48 @@ public class JanelaPrincipal extends JFrame {
                 }
                 break;
 
-            case 1: break;
+            case 1:
 
-            case 2: break;
+                randomizaTitulo = (int)(Math.random() * 2);
+                switch (randomizaTitulo)
+                {
+                    case 0: tituloTopo.setText("Está tendo uma boa pausa, " + Config.usuario + "?"); break;
+                    case 1: tituloTopo.setText("Resutaure bem a mente antes da próxima matéria!"); break;
+                }
+                break;
 
-            case 3: break;
+            case 2:
 
-            case 4: break;
+                randomizaTitulo = (int)(Math.random() * 3);
+                switch (randomizaTitulo)
+                {
+                    case 0: tituloTopo.setText("Todo horário é precioso, " + Config.usuario + "!"); break;
+                    case 1: tituloTopo.setText("Planejando a próxima matéria, " + Config.usuario + "?"); break;
+                    case 2: tituloTopo.setText("Tudo organizado, " + Config.usuario + "!"); break;
+                }
+                break;
+
+            case 3:
+
+                randomizaTitulo = (int)(Math.random() * 3);
+                switch (randomizaTitulo)
+                {
+                    case 0: tituloTopo.setText("Hora de estudar com tudo, " + Config.usuario + "!"); break;
+                    case 1: tituloTopo.setText("Concentração máxima, " + Config.usuario + "!"); break;
+                    case 2: tituloTopo.setText("A cada dia, sua disciplina cresce, " + Config.usuario + "!"); break;
+                }
+                break;
+
+            case 4:
+
+                randomizaTitulo = (int)(Math.random() * 3);
+                switch (randomizaTitulo)
+                {
+                    case 0: tituloTopo.setText("Está aí, " + Config.usuario + "? Houve um imprevisto?"); break;
+                    case 1: tituloTopo.setText(Config.usuario + "! Seu próximo horário está passando!"); break;
+                    case 2: tituloTopo.setText("Algum imprevisto, " + Config.usuario + "? Me atualize!"); break;
+                }
+                break;
         }
         //***************************************************************************//
 

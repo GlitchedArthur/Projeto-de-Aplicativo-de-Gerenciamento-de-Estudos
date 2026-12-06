@@ -20,6 +20,7 @@ import exceptions.ConfigSaveFailedException;
 import javax.swing.*;
 import java.io.*;
 import java.util.NoSuchElementException;
+import java.util.Objects;
 import java.util.Scanner;
 
 public class Config {
@@ -64,6 +65,7 @@ public class Config {
         que irá pedir o nome do usuário.
      */
     public Config() {
+
         try (Scanner leitorConfig = new Scanner(configCSV))
         {
             leitorConfig.nextLine();
@@ -150,7 +152,7 @@ public class Config {
      */
     public void pedirNomeUsuarioNovo() {
 
-        usuario = JOptionPane.showInputDialog(null, "SEJA BEM VINDO AO PAGE!\n\nPara começarmos, digite o seu nome.");
+        usuario = JOptionPane.showInputDialog(null, "SEJA BEM VINDO AO PAGE!\n\nPara começarmos, digite o seu nome.", "Bem vindo!", JOptionPane.QUESTION_MESSAGE);
 
         if (usuario.indexOf(',') != -1) // Se o nome tiver virgulas, vai quebrar o sistema de leitura na inicialização.
         {
