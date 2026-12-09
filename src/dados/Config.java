@@ -9,9 +9,6 @@ package dados;
     essa classe não precisa ser instanciada, já que todos os seus atributos são
     estáticos.
 
-    Mesmo não sendo necessário instanciar, ela é instanciada para ativar o
-    construtor.
-
     ESTÁ IMCOMPLETO
 */
 
@@ -20,13 +17,12 @@ import exceptions.ConfigSaveFailedException;
 import javax.swing.*;
 import java.io.*;
 import java.util.NoSuchElementException;
-import java.util.Objects;
 import java.util.Scanner;
 
 public class Config {
 
     // Esse é o arquivo config.csv.
-    File configCSV = new File("src/dados/config.csv");
+    static File configCSV = new File("src/dados/config.csv");
 
     /*
        Esse é o nome do usuário. Se não houver, será considerado
@@ -64,7 +60,7 @@ public class Config {
         do CSV. Se não houver nenhum nome de usuário no CSV, ele irá chamar o métod0
         que irá pedir o nome do usuário.
      */
-    public Config() {
+    public static void carregarConfig() {
 
         try (Scanner leitorConfig = new Scanner(configCSV))
         {
@@ -111,7 +107,7 @@ public class Config {
         e cria um novo de mesmo nome e com os dados atualizados. Praticamente tod0 sistema
         de salvar dados funciona assim.
      */
-    public void salvarConfigCSV() {
+    public static void salvarConfigCSV() {
         try (Scanner leitorConfig = new Scanner(configCSV))
         {
             String linha1 = leitorConfig.nextLine();
@@ -150,7 +146,7 @@ public class Config {
     /*
         Esse métod0 é chamado caso o nome lido na inicialização seja vazio.
      */
-    public void pedirNomeUsuarioNovo() {
+    public static void pedirNomeUsuarioNovo() {
 
         usuario = JOptionPane.showInputDialog(null, "SEJA BEM VINDO AO PAGE!\n\nPara começarmos, digite o seu nome.", "Bem vindo!", JOptionPane.QUESTION_MESSAGE);
 

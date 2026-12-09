@@ -17,9 +17,11 @@ public class App {
 
     public static void main(String[] args) {
 
-        // Leia os comentários do construtor da classe para entender a importância dele aqui.
-        Config config = new Config();
+        // Leia os comentários da classe para entender a importância dele aqui.
+        Config.carregarConfig();
 
         JanelaPrincipal janelaPrincipal = new JanelaPrincipal();
+
+
     }
 }
