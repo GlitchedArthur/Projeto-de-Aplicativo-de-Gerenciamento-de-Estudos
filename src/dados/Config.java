@@ -55,8 +55,12 @@ public class Config {
 
     static public int pontuacao, metaPontos;
 
+    // Esse servirá por enquanto apenas para ativar ou não a opção de modificar a agenda.
+    // Deve ser ativado quando a agenda for preenchida.
+    static public boolean agendaPreenchida;
+
     /*
-        Dentro do construtor da classe, todas as variáveis devem ser carregadas
+        Dentro de carregarConfig, todas as variáveis devem ser carregadas
         do CSV. Se não houver nenhum nome de usuário no CSV, ele irá chamar o métod0
         que irá pedir o nome do usuário.
      */
@@ -81,6 +85,8 @@ public class Config {
             pontuacao = Integer.parseInt(dadosConfig[5]);
 
             metaPontos = Integer.parseInt(dadosConfig[6]);
+
+            agendaPreenchida = Boolean.parseBoolean(dadosConfig[7]);
 
             leitorConfig.close();
 
@@ -113,7 +119,7 @@ public class Config {
             String linha1 = leitorConfig.nextLine();
             String linha2 = String.join(",", usuario, Integer.toString(estadoAtual), Integer.toString(maximoHorasSeguidas),
                                         Integer.toString(pausaPorMaterias), Integer.toString(rigidez), Integer.toString(pontuacao),
-                                        Integer.toString(metaPontos));
+                                        Integer.toString(metaPontos), Boolean.toString(agendaPreenchida));
 
             leitorConfig.close(); // OBRIGATÓRIO. Caso contrário, config.csv não pode ser deletado.
 

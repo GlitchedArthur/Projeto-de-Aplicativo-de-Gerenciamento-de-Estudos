@@ -1,2 +1,2 @@
-usuario,estadoAtual,maximoHorasSeguidas,pausaPorMaterias,rigidez,pontuacao,metaPontos
-,0,0,0,0,0,0
+usuario,estadoAtual,maximoHorasSeguidas,pausaPorMaterias,rigidez,pontuacao,metaPontos,agendaPreenchida
+,0,0,0,0,0,0,false

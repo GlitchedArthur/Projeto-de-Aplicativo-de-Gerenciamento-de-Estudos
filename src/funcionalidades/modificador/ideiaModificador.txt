@@ -1,4 +1,4 @@
-Aqui deve ficar o organizador customizado, ondeo próprio usuário vai pegar
+Aqui deve ficar o modificador customizado, onde o próprio usuário vai pegar
 as tarefas e poder modificar seu tamanho e horário.
 
 Essas mudanças tabém devem afetar os pontos das tarefas alteradas.

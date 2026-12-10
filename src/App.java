@@ -21,7 +21,5 @@ public class App {
         Config.carregarConfig();
 
         JanelaPrincipal janelaPrincipal = new JanelaPrincipal();
-
-
     }
 }

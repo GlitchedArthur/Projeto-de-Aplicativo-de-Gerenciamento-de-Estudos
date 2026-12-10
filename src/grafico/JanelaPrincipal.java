@@ -18,12 +18,24 @@ import java.awt.*;
 public class JanelaPrincipal extends JFrame {
 
     /*
+        Note que as divisões da agenda ficam como parâmetros
+     */
+    public JPanel agendaSeg;
+    public JPanel agendaTer;
+    public JPanel agendaQua;
+    public JPanel agendaQui;
+    public JPanel agendaSex;
+
+    /*
         Dentro do construtor da classe da janela é onde setamos tudo da janela!
      */
     public JanelaPrincipal() {
 
         super("Projeto de Aplicativo de Gerenciamento de Estudos");
         this.setLayout(new BorderLayout());
+
+        Color verde = new Color(0, 205, 0);
+        Color verdeEscuro = new Color(0,155, 0);
 
         /*
             Esse try altera o LookAndFeel, ou seja, o visual da janela, para o estilo "Nimbus".
@@ -46,12 +58,16 @@ public class JanelaPrincipal extends JFrame {
             System.out.println("Erro no LockAndFeel");
         }
 
+        this.setIconImage(new ImageIcon("src/imgs/PAGE.png").getImage());
+
 
         //***************** Essa parte cria o topo da tela. *************************//
         JPanel topo = new JPanel();
+        topo.setPreferredSize(new Dimension(960, 60));
 
         JLabel tituloTopo = new JLabel();
         tituloTopo.setFont(new Font("Comic Sans", Font.BOLD, 35));
+        tituloTopo.setForeground(verde);
 
         topo.add(tituloTopo);
         this.add(BorderLayout.NORTH, topo);
@@ -64,7 +80,7 @@ public class JanelaPrincipal extends JFrame {
                 randomizaTitulo = (int)(Math.random() * 3);
                 switch (randomizaTitulo)
                 {
-                    case 0: tituloTopo.setText("Vamos começar, " + Config.usuario + "?"); break;
+                    case 0: tituloTopo.setText("Todo pronto, " + Config.usuario + "? Vamos começar?"); break;
                     case 1: tituloTopo.setText("Quais as matérias da semana, " + Config.usuario + "?"); break;
                     case 2: tituloTopo.setText("É só colocar aqui que eu organizo tudo, " + Config.usuario + "!"); break;
                 }
@@ -87,7 +103,7 @@ public class JanelaPrincipal extends JFrame {
                 {
                     case 0: tituloTopo.setText("Todo horário é precioso, " + Config.usuario + "!"); break;
                     case 1: tituloTopo.setText("Planejando a próxima matéria, " + Config.usuario + "?"); break;
-                    case 2: tituloTopo.setText("Tudo organizado, " + Config.usuario + "!"); break;
+                    case 2: tituloTopo.setText("Tudo organizado por aqui, " + Config.usuario + "!"); break;
                 }
                 break;
 
@@ -113,6 +129,133 @@ public class JanelaPrincipal extends JFrame {
                 }
                 break;
         }
+        //***************************************************************************//
+
+
+
+        //**************** Essa parte cria o lado esquerdo da tela. *****************//
+
+        JPanel ladoEsquerdo = new JPanel();
+        ladoEsquerdo.setPreferredSize(new Dimension(260, 600));
+        ladoEsquerdo.setBorder(BorderFactory.createLineBorder(verde, 1));
+        this.add(BorderLayout.WEST, ladoEsquerdo);
+
+        // Icone do PAGE.
+        JLabel imagemPAGE = new JLabel(new ImageIcon("src/imgs/PAGE TEXTO.png"));
+        imagemPAGE.setMaximumSize(new Dimension(80, 80));
+        ladoEsquerdo.add(imagemPAGE);
+
+        // Todos os botões ficam aqui.
+        JButton botaoAddTarefa = new JButton("  Adicionar Tarefa  ");
+        botaoAddTarefa.setForeground(verde);
+        ladoEsquerdo.add(botaoAddTarefa);
+
+        JButton botaoRemTarefa = new JButton("   Remover Tarefa   ");
+        botaoRemTarefa.setForeground(verde);
+        ladoEsquerdo.add(botaoRemTarefa);
+
+        JButton botaoAddFixo = new JButton("Adicionar Horário Fixo");
+        botaoAddFixo.setForeground(verde);
+        ladoEsquerdo.add(botaoAddFixo);
+
+        JButton botaoRemFixo = new JButton("Remover Horário Fixo");
+        botaoRemFixo.setForeground(verde);
+        ladoEsquerdo.add(botaoRemFixo);
+
+        JButton botaoPreenchedor = new JButton("Preenchedor Automático");
+        botaoPreenchedor.setForeground(verde);
+        ladoEsquerdo.add(botaoPreenchedor);
+
+        JButton botaoModificador = new JButton("  Modificar Agenda  ");
+        botaoModificador.setForeground(verde);
+        ladoEsquerdo.add(botaoModificador);
+
+        JButton botaoPreferencias = new JButton("Configurar Preferências");
+        botaoPreferencias.setForeground(verde);
+        ladoEsquerdo.add(botaoPreferencias);
+        //***************************************************************************//
+
+
+
+        //*********** Essa parte cria o centro, com a agenda do usuário. ************//
+
+        // Area da agenda.
+        JPanel areaAgenda = new JPanel();
+        areaAgenda.setLayout(new GridLayout());
+        this.add(areaAgenda);
+
+        // Todas as divisões dos dias da semana de Segunda a Sexta.
+        agendaSeg = new JPanel();
+        agendaSeg.setLayout(new FlowLayout(FlowLayout.LEFT,0,0));
+        agendaSeg.setBorder(BorderFactory.createLineBorder(verde, 1));
+        agendaSeg.setBackground(Color.WHITE);
+        areaAgenda.add(agendaSeg);
+
+        agendaTer = new JPanel();
+        agendaTer.setLayout(new FlowLayout(FlowLayout.LEFT,0,0));
+        agendaTer.setBorder(BorderFactory.createLineBorder(verde, 1));
+        agendaTer.setBackground(Color.WHITE);
+        areaAgenda.add(agendaTer);
+
+        agendaQua = new JPanel();
+        agendaQua.setLayout(new FlowLayout(FlowLayout.LEFT,0,0));
+        agendaQua.setBorder(BorderFactory.createLineBorder(verde, 1));
+        agendaQua.setBackground(Color.WHITE);
+        areaAgenda.add(agendaQua);
+
+        agendaQui = new JPanel();
+        agendaQui.setLayout(new FlowLayout(FlowLayout.LEFT,0,0));
+        agendaQui.setBorder(BorderFactory.createLineBorder(verde, 1));
+        agendaQui.setBackground(Color.WHITE);
+        areaAgenda.add(agendaQui);
+
+        agendaSex = new JPanel();
+        agendaSex.setLayout(new FlowLayout(FlowLayout.LEFT,0,0));
+        agendaSex.setBorder(BorderFactory.createLineBorder(verde, 1));
+        agendaSex.setBackground(Color.WHITE);
+        areaAgenda.add(agendaSex);
+
+        // Cria os topos que dizem o dia da semana encima de cada divisão.
+        JPanel segunda = new JPanel();
+        JLabel segundaTexto = new JLabel("SEGUNDA");
+        segundaTexto.setFont(new Font("Comic Sans", Font.BOLD, 18));
+        segunda.setPreferredSize(new Dimension(138, 30));
+        segunda.setBackground(verdeEscuro);
+        segunda.add(segundaTexto);
+        agendaSeg.add(segunda);
+
+        JPanel terca = new JPanel();
+        JLabel tercaTexto = new JLabel("TERÇA");
+        tercaTexto.setFont(new Font("Comic Sans", Font.BOLD, 18));
+        terca.setPreferredSize(new Dimension(138, 30));
+        terca.setBackground(verdeEscuro);
+        terca.add(tercaTexto);
+        agendaTer.add(terca);
+
+        JPanel quarta = new JPanel();
+        JLabel quartaTexto = new JLabel("QUARTA");
+        quartaTexto.setFont(new Font("Comic Sans", Font.BOLD, 18));
+        quarta.setPreferredSize(new Dimension(138, 30));
+        quarta.setBackground(verdeEscuro);
+        quarta.add(quartaTexto);
+        agendaQua.add(quarta);
+
+        JPanel quinta = new JPanel();
+        JLabel quintaTexto = new JLabel("QUINTA");
+        quintaTexto.setFont(new Font("Comic Sans", Font.BOLD, 18));
+        quinta.setPreferredSize(new Dimension(138, 30));
+        quinta.setBackground(verdeEscuro);
+        quinta.add(quintaTexto);
+        agendaQui.add(quinta);
+
+        JPanel sexta = new JPanel();
+        JLabel sextaTexto = new JLabel("SEXTA");
+        sextaTexto.setFont(new Font("Comic Sans", Font.BOLD, 18));
+        sexta.setPreferredSize(new Dimension(138, 30));
+        sexta.setBackground(verdeEscuro);
+        sexta.add(sextaTexto);
+        agendaSex.add(sexta);
+
         //***************************************************************************//
 
         this.setVisible(true);
