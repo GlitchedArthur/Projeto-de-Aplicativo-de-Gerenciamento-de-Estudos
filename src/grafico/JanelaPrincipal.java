@@ -55,9 +55,10 @@ public class JanelaPrincipal extends JFrame {
         }
         catch (Exception e)
         {
-            System.out.println("Erro no LockAndFeel");
+            System.out.println("Erro no LookAndFeel");
         }
 
+        // Isso seta o icone no topo esquerdo da tela.
         this.setIconImage(new ImageIcon("src/imgs/PAGE.png").getImage());
 
 
@@ -148,30 +149,37 @@ public class JanelaPrincipal extends JFrame {
         // Todos os botões ficam aqui.
         JButton botaoAddTarefa = new JButton("  Adicionar Tarefa  ");
         botaoAddTarefa.setForeground(verde);
+        botaoAddTarefa.addActionListener(new AdicionadorTarefa());
         ladoEsquerdo.add(botaoAddTarefa);
 
         JButton botaoRemTarefa = new JButton("   Remover Tarefa   ");
         botaoRemTarefa.setForeground(verde);
+        botaoRemTarefa.addActionListener(new RemovedorTarefa());
         ladoEsquerdo.add(botaoRemTarefa);
 
         JButton botaoAddFixo = new JButton("Adicionar Horário Fixo");
         botaoAddFixo.setForeground(verde);
+        botaoAddFixo.addActionListener(new AdicionadorFixo());
         ladoEsquerdo.add(botaoAddFixo);
 
         JButton botaoRemFixo = new JButton("Remover Horário Fixo");
         botaoRemFixo.setForeground(verde);
+        botaoRemFixo.addActionListener(new RemovedorFixo());
         ladoEsquerdo.add(botaoRemFixo);
 
         JButton botaoPreenchedor = new JButton("Preenchedor Automático");
+        botaoPreenchedor.addActionListener(new JanelaPreenchedor());
         botaoPreenchedor.setForeground(verde);
         ladoEsquerdo.add(botaoPreenchedor);
 
         JButton botaoModificador = new JButton("  Modificar Agenda  ");
         botaoModificador.setForeground(verde);
+        botaoModificador.addActionListener(new JanelaModificador());
         ladoEsquerdo.add(botaoModificador);
 
         JButton botaoPreferencias = new JButton("Configurar Preferências");
         botaoPreferencias.setForeground(verde);
+        botaoPreferencias.addActionListener(new JanelaPreferencias());
         ladoEsquerdo.add(botaoPreferencias);
         //***************************************************************************//
 
