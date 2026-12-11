@@ -27,7 +27,7 @@ public class AdicionadorTarefa extends JFrame implements ActionListener {
         areaNome.setPreferredSize(new Dimension(550, 50));
         JLabel textoNome = new JLabel("Nome da Tarefa:");
         textoNome.setFont(new Font("Comic Sans", Font.BOLD, 20));
-        JTextField fieldNome = new JTextField(18);
+        JTextField fieldNome = new JTextField(22);
         areaNome.add(textoNome);
         areaNome.add(fieldNome);
         this.add(areaNome);
@@ -88,6 +88,7 @@ public class AdicionadorTarefa extends JFrame implements ActionListener {
         areaPrioridade.add(prioridade4);
         this.add(areaPrioridade);
 
+        // Botão que registra a tarefa.
         JButton botaoRegistrarTarefa = new JButton("Registrar");
         botaoRegistrarTarefa.setFont(new Font("Comic Sans", Font.BOLD, 14));
         this.add(botaoRegistrarTarefa);
