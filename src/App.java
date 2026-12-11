@@ -17,8 +17,8 @@ public class App {
 
     public static void main(String[] args) {
 
-        // Leia os comentários da classe para entender a importância dele aqui.
-        Config.carregarConfig();
+        // Carrega as informações das configurações. Se falhar, para o programa.
+        if (!Config.carregarConfig()) return;
 
         JanelaPrincipal janelaPrincipal = new JanelaPrincipal();
     }

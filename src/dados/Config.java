@@ -13,6 +13,7 @@ package dados;
 */
 
 import exceptions.ConfigSaveFailedException;
+import grafico.JanelaPrincipal;
 
 import javax.swing.*;
 import java.io.*;
@@ -64,7 +65,7 @@ public class Config {
         do CSV. Se não houver nenhum nome de usuário no CSV, ele irá chamar o métod0
         que irá pedir o nome do usuário.
      */
-    public static void carregarConfig() {
+    public static boolean carregarConfig() {
 
         try (Scanner leitorConfig = new Scanner(configCSV))
         {
@@ -94,12 +95,16 @@ public class Config {
         }
         catch (FileNotFoundException e)
         {
-            System.out.println("erro arq");
+            JOptionPane.showMessageDialog(null, "O arquivo de configurações não foi encontrado.\nPor favor, reinstale o app.\nSe acredita que isso é um bug, reporte aos desenvolvedores.", "Erro Fatal", JOptionPane.ERROR_MESSAGE);
+            return false;
         }
-        catch (NoSuchElementException e)
+        catch (RuntimeException e)
         {
-            System.out.println("erro leitura");
+            JOptionPane.showMessageDialog(null, "Houve um erro na leitura das configurações.\nPor favor, reinstale o app.\nSe acredita que isso é um bug, reporte aos desenvolvedores.", "Erro Fatal", JOptionPane.ERROR_MESSAGE);
+            return false;
         }
+
+        return true;
     }
 
     /*
@@ -137,15 +142,15 @@ public class Config {
         }
         catch (FileNotFoundException e)
         {
-            System.out.println("Erro ler arq save");
+            JOptionPane.showMessageDialog(null, "O arquivo de configurações não foi encontrado e os dados não foram salvos.\nPor favor, reinstale o app.\nSe acredita que isso é um bug, reporte aos desenvolvedores.", "Erro", JOptionPane.ERROR_MESSAGE);
         }
         catch (IOException e)
         {
-            System.out.println("Erro entrada e saida save");
+            JOptionPane.showMessageDialog(null, "Houve um erro ao de escritura das configurações e os dados não foram salvos.\nPor favor, reinstale o app.\nSe acredita que isso é um bug, reporte aos desenvolvedores.", "Erro", JOptionPane.ERROR_MESSAGE);
         }
         catch (ConfigSaveFailedException e)
         {
-            System.out.println("Erro reescrever save");
+            JOptionPane.showMessageDialog(null, "Houve um erro ao salvar os dados não foram salvos.\nPor favor, reinstale o app.\nSe acredita que isso é um bug, reporte aos desenvolvedores.", "Erro", JOptionPane.ERROR_MESSAGE);
         }
     }
 

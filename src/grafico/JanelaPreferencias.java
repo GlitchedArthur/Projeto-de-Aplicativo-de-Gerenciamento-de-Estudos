@@ -14,6 +14,8 @@ public class JanelaPreferencias extends JFrame implements ActionListener {
         super("Configurar Preferências");
         this.setLayout(new FlowLayout());
 
+        this.setIconImage(new ImageIcon("src/imgs/PAGE.png").getImage());
+
         // Area de inserir as horas máximas de estudo
         JPanel areaHorasSeguidas = new JPanel();
         areaHorasSeguidas.setPreferredSize(new Dimension(450, 50));
@@ -83,21 +85,25 @@ public class JanelaPreferencias extends JFrame implements ActionListener {
             public void actionPerformed(ActionEvent e) {
                 try
                 {
+                    if (Integer.parseInt(fieldHorasSeguidas.getText()) <= 0) throw new NumberFormatException();
+
                     Config.maximoHorasSeguidas = Integer.parseInt(fieldHorasSeguidas.getText());
                 }
                 catch (NumberFormatException ex)
                 {
-                    System.out.println("Valor horas máximas invalido");
+                    JOptionPane.showMessageDialog(null, "Insira um valor valído para as horas máximas de estudo seguido.", "Valor Inválido", JOptionPane.ERROR_MESSAGE);
                     return;
                 }
 
                 try
                 {
+                    if (Integer.parseInt(fieldHorasPausa.getText()) <= 0) throw new NumberFormatException();
+
                     Config.pausaPorMaterias = Integer.parseInt(fieldHorasPausa.getText());
                 }
                 catch (NumberFormatException ex)
                 {
-                    System.out.println("Valor horas pausa invalido");
+                    JOptionPane.showMessageDialog(null, "Insira um valor valído para as horas de pausa.", "Valor Inválido", JOptionPane.ERROR_MESSAGE);
                     return;
                 }
 
@@ -106,6 +112,8 @@ public class JanelaPreferencias extends JFrame implements ActionListener {
                 else Config.rigidez = 2;
 
                 Config.salvarConfigCSV();
+
+                dispose();
             }
         });
 

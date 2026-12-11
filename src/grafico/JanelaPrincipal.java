@@ -32,7 +32,7 @@ public class JanelaPrincipal extends JFrame {
     public JanelaPrincipal() {
 
         super("Projeto de Aplicativo de Gerenciamento de Estudos");
-        this.setLayout(new BorderLayout());
+        this.setLayout(new BorderLayout(0, 0));
 
         Color verde = new Color(0, 205, 0);
         Color verdeEscuro = new Color(0,155, 0);
