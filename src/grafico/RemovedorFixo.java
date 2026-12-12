@@ -16,6 +16,7 @@ public class RemovedorFixo extends JFrame implements ActionListener {
 
         JLabel titulo = new JLabel("Qual o nome do horário fixo a remover?");
         titulo.setFont(new Font("Comic Sans", Font.BOLD, 25));
+        titulo.setForeground(new Color(0, 205, 0));
         this.add(titulo);
 
         // Area de inserir o nome do horário.

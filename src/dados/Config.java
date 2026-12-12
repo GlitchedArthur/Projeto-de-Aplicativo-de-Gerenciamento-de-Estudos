@@ -17,8 +17,10 @@ import grafico.JanelaPrincipal;
 
 import javax.swing.*;
 import java.io.*;
+import java.util.Date;
 import java.util.NoSuchElementException;
 import java.util.Scanner;
+import java.util.zip.DataFormatException;
 
 public class Config {
 
@@ -181,5 +183,28 @@ public class Config {
         }
 
         salvarConfigCSV();
+    }
+
+    public void verificarEstado() {
+        Date dataAoAbrir = new Date();
+
+        /*
+            Aqui deve verificar se o horário está dentro do horário de uma tarefa.
+        */
+        /*
+            Se ativar, deve verificar se já passou muito tempo desde o início da tarefa
+            e ela ainda não foi registrada como iniciada.
+        */
+
+
+        /*
+            Se não estiver nesse horário, verifica se está em um horário de não tarefa.
+        */
+
+
+        /*
+            Aqui deve verificar se o horário atual ultrapassou o horário de uma tarefa não registrada
+            como inciada. Considerando que as tarefas só surgem na agenda após o preenchimento automático.
+        */
     }
 }

@@ -20,6 +20,7 @@ public class AdicionadorTarefa extends JFrame implements ActionListener {
 
         JLabel titulo = new JLabel("Adicione as informações da tarefa");
         titulo.setFont(new Font("Comic Sans", Font.BOLD, 30));
+        titulo.setForeground(new Color(0, 205, 0));
         this.add(titulo);
 
         // Area de inserir o nome da tarefa
