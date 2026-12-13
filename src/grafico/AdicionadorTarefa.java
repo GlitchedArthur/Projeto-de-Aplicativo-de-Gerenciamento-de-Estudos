@@ -4,6 +4,10 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.io.BufferedWriter;
+import java.io.File;
+import java.io.FileWriter;
+import java.io.IOException;
 
 /*
     IMCOMPLETO: PRECISA DE UMA FUNÇÃO QUE ADICIONE A TAREFA AO CSV.
@@ -118,7 +122,18 @@ public class AdicionadorTarefa extends JFrame implements ActionListener {
                 else if (prioridade3.isSelected()) prioridade = 3;
                 else prioridade = 4;
 
-                // INSIRA FUTURA FUNÇÃO DE ADICIONAR TAREFA.
+                try (BufferedWriter escritorTarefa = new BufferedWriter(new FileWriter("src/dados/horarios.csv", true)))
+                {
+                    escritorTarefa.write(String.join(",", fieldNome.getText(), Integer.toString(dificuldade), Integer.toString(prioridade), "0", "0"));
+                    escritorTarefa.newLine();
+                }
+                catch (IOException ex)
+                {
+                    JOptionPane.showMessageDialog(null, "Houve um erro ao de escritura da tarefa e os dados não foram salvos.\nPor favor, reinstale o app.\nSe acredita que isso é um bug, reporte aos desenvolvedores.", "Erro", JOptionPane.ERROR_MESSAGE);
+                }
+
+                // As tarefa só são registradas na Agenda com horário após o preenchimento automático.
+                // Não é necessário função para coloca-los na Agenda.
 
                 dispose();
             }
