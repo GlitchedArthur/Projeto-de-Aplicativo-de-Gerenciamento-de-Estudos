@@ -62,6 +62,8 @@ public class Config {
     // Deve ser ativado quando a agenda for preenchida.
     static public boolean agendaPreenchida;
 
+    private Config() {} // Config não pode ser instanciado.
+
     /*
         Dentro de carregarConfig, todas as variáveis devem ser carregadas
         do CSV. Se não houver nenhum nome de usuário no CSV, ele irá chamar o métod0

@@ -1,12 +1,14 @@
 package classesBases;
 
-public abstract class Atividade {
+public abstract class Tarefa {
 
     protected String nome;
     protected int dificuldade;
     protected int prioridade;
+    protected int inicio;
+    protected int duracao;
 
-    public Atividade(String nome, int dificuldade, int prioridade) {
+    public Tarefa(String nome, int dificuldade, int prioridade) {
         this.nome = nome;
         this.dificuldade = dificuldade;
         this.prioridade = prioridade;
@@ -24,6 +26,14 @@ public abstract class Atividade {
         return prioridade;
     }
 
+    public int getInicio() {
+        return inicio;
+    }
+
+    public int getDuracao() {
+        return duracao;
+    }
+
     public void setNome(String nome) {
         this.nome = nome;
     }
@@ -34,5 +44,13 @@ public abstract class Atividade {
 
     public void setPrioridade(int prioridade) {
         this.prioridade = prioridade;
+    }
+
+    public void setInicio(int inicio) {
+        this.inicio = inicio;
+    }
+
+    public void setDuracao(int duracao) {
+        this.duracao = duracao;
     }
 }
