@@ -124,7 +124,7 @@ public class AdicionadorTarefa extends JFrame implements ActionListener {
 
                 try (BufferedWriter escritorTarefa = new BufferedWriter(new FileWriter("src/dados/horarios.csv", true)))
                 {
-                    escritorTarefa.write(String.join(",", fieldNome.getText(), Integer.toString(dificuldade), Integer.toString(prioridade), "0", "0"));
+                    escritorTarefa.write(String.join(",", fieldNome.getText(), Integer.toString(dificuldade), Integer.toString(prioridade), "false", "-1", "-1", "-1", "0"));
                     escritorTarefa.newLine();
                 }
                 catch (IOException ex)

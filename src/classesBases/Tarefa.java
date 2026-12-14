@@ -7,11 +7,15 @@ public abstract class Tarefa {
     protected int prioridade;
     protected int inicio;
     protected int duracao;
+    protected int diaSemana;
 
-    public Tarefa(String nome, int dificuldade, int prioridade) {
+    public Tarefa(String nome, int dificuldade, int prioridade, int inicio, int duracao, int diaSemana) {
         this.nome = nome;
         this.dificuldade = dificuldade;
         this.prioridade = prioridade;
+        this.inicio = inicio;
+        this.duracao = duracao;
+        this.diaSemana = diaSemana;
     }
 
     public String getNome() {
@@ -52,5 +56,13 @@ public abstract class Tarefa {
 
     public void setDuracao(int duracao) {
         this.duracao = duracao;
+    }
+
+    public int getDiaSemana() {
+        return diaSemana;
+    }
+
+    public void setDiaSemana(int diaSemana) {
+        this.diaSemana = diaSemana;
     }
 }
