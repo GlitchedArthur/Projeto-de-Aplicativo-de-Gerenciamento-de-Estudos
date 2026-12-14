@@ -1,9 +1,13 @@
 package grafico;
 
+import exceptions.SaveFailedException;
+
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.io.*;
+import java.util.Scanner;
 
 public class RemovedorFixo extends JFrame implements ActionListener {
 
@@ -33,7 +37,35 @@ public class RemovedorFixo extends JFrame implements ActionListener {
         botaoRemoverFixo.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                // ADICIONAR ASSIM QUE O SISTEMA DE AGENDA ESTIVER PRONTO
+                Scanner leitorFixo;
+                try
+                {
+                    leitorFixo = new Scanner(new File("src/dados/horariosfixos.csv"));
+                }
+                catch (FileNotFoundException ex)
+                {
+                    System.out.println("aaa");
+                    dispose();
+                    return;
+                }
+                leitorFixo.nextLine();
+
+                // Cria strings e variáveis necessárias.
+                String fixoParaRemover = fieldNome.getText();
+                String linhaParaRemover;
+                int i = 0;
+
+                while(leitorFixo.hasNextLine())
+                {
+                    linhaParaRemover = leitorFixo.nextLine();
+                    if (linhaParaRemover.split(",")[0].equals(fixoParaRemover))
+                    {
+                        leitorFixo.close();
+                        removerFixo(linhaParaRemover);
+                        dispose();
+                        return;
+                    }
+                }
 
                 dispose();
             }
@@ -43,6 +75,50 @@ public class RemovedorFixo extends JFrame implements ActionListener {
         this.setResizable(false); // Isso impede que a tela seja máximizada, evitando que bagunce as coisas na tela.
         this.setLocationRelativeTo(null); // Faz com que a janela apareça no centro da tela.
         this.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE); // Faz com que fechar essa janela feche apenas essa janela.
+    }
+
+    public void removerFixo(String linhaParaRemover) {
+        // Seta na memória os arquivos.
+        File novoArq = new File("src/dados/novo.csv");
+        File atualArq = new File("src/dados/horariosfixos.csv");
+
+        // Cria o novo.csv
+        try { if (!novoArq.createNewFile()) System.out.println("F"); }
+        catch (IOException ex) { System.out.println("FFFF"); }
+
+        // Reescreve o horário sem a tarefa tirada.
+        try (BufferedWriter escritorNovoArq = new BufferedWriter(new FileWriter(novoArq));
+             Scanner leitorArq = new Scanner(atualArq);
+             Scanner analisadorArq = new Scanner(atualArq))
+        {
+            while (leitorArq.hasNextLine() && analisadorArq.hasNextLine())
+            {
+                if (!analisadorArq.nextLine().equals(linhaParaRemover))
+                {
+                    escritorNovoArq.write(leitorArq.nextLine());
+                    escritorNovoArq.newLine();
+                }
+                else
+                {
+                    leitorArq.nextLine();
+                }
+            }
+
+            // Substitui o arquivo de horários.
+            leitorArq.close();
+            analisadorArq.close();
+            escritorNovoArq.close();
+            if (!atualArq.delete()) throw new SaveFailedException();
+            if (!novoArq.renameTo(atualArq)) throw new SaveFailedException();
+        }
+        catch (IOException ex)
+        {
+
+        }
+        catch (SaveFailedException ex)
+        {
+            System.out.println("FFFFFFFF");
+        }
     }
 
     @Override

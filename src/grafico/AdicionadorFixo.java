@@ -5,6 +5,9 @@ import javax.swing.text.DefaultFormatter;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.io.BufferedWriter;
+import java.io.FileWriter;
+import java.io.IOException;
 
 public class AdicionadorFixo extends JFrame implements ActionListener {
 
@@ -78,9 +81,32 @@ public class AdicionadorFixo extends JFrame implements ActionListener {
         botaoRegistrarFixo.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                /*
-                    A COMPLETAR.
-                */
+
+                if (fieldNome.getText().isEmpty())
+                {
+                    JOptionPane.showMessageDialog(null, "Insira o nome do horário.", "Horário sem Nome", JOptionPane.ERROR_MESSAGE);
+                }
+
+                int inicio = (int) spinnerInicio.getValue();
+
+                try
+                {
+                    Integer.parseInt(fieldDuracao.getText());
+                }
+                catch (NumberFormatException ex)
+                {
+                    JOptionPane.showMessageDialog(null, "Insira uma duração válida.", "Duração Inválida", JOptionPane.ERROR_MESSAGE);
+                }
+
+                try (BufferedWriter escritorFixo = new BufferedWriter(new FileWriter("src/dados/horariosfixos.csv", true)))
+                {
+                    escritorFixo.write(String.join(",", fieldNome.getText(), "false", fieldDuracao.getText(), Integer.toString(inicio), "0"));
+                    escritorFixo.newLine();
+                }
+                catch (IOException ex)
+                {
+                    JOptionPane.showMessageDialog(null, "Houve um erro ao de escritura do horário fixo e os dados não foram salvos.\nPor favor, reinstale o app.\nSe acredita que isso é um bug, reporte aos desenvolvedores.", "Erro", JOptionPane.ERROR_MESSAGE);
+                }
 
                 dispose();
             }

@@ -1,9 +1,14 @@
 package grafico;
 
+import exceptions.SaveFailedException;
+
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.io.*;
+import java.util.NoSuchElementException;
+import java.util.Scanner;
 
 /*
     IMCOMPLETO: PRECISA DE UMA FUNÇÃO QUE REMOVA A TAREFA DO SISTEMA E DO CSV.
@@ -37,7 +42,36 @@ public class RemovedorTarefa extends JFrame implements ActionListener {
         botaoRemoverTarefa.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                // ADICIONAR ASSIM QUE O SISTEMA DE AGENDA ESTIVER PRONTO
+                // Cria o scanner que lerá as tarefas.
+                Scanner leitorTarefas;
+                try
+                {
+                    leitorTarefas = new Scanner(new File("src/dados/horarios.csv"));
+                }
+                catch (FileNotFoundException ex)
+                {
+                    System.out.println("aaa");
+                    dispose();
+                    return;
+                }
+                leitorTarefas.nextLine();
+
+                // Cria strings e variáveis necessárias.
+                String tarefaParaRemover = fieldNome.getText();
+                String linhaParaRemover;
+                int i = 0;
+
+                while(leitorTarefas.hasNextLine())
+                {
+                    linhaParaRemover = leitorTarefas.nextLine();
+                    if (linhaParaRemover.split(",")[0].equals(tarefaParaRemover))
+                    {
+                        leitorTarefas.close();
+                        removerTarefa(linhaParaRemover);
+                        dispose();
+                        return;
+                    }
+                }
 
                 dispose();
             }
@@ -47,6 +81,50 @@ public class RemovedorTarefa extends JFrame implements ActionListener {
         this.setResizable(false); // Isso impede que a tela seja máximizada, evitando que bagunce as coisas na tela.
         this.setLocationRelativeTo(null); // Faz com que a janela apareça no centro da tela.
         this.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE); // Faz com que fechar essa janela feche apenas essa janela.
+    }
+
+    public void removerTarefa(String linhaParaRemover) {
+        // Seta na memória os arquivos.
+        File novoArq = new File("src/dados/novo.csv");
+        File atualArq = new File("src/dados/horarios.csv");
+
+        // Cria o novo.csv
+        try { if (!novoArq.createNewFile()) System.out.println("F"); }
+        catch (IOException ex) { System.out.println("FFFF"); }
+
+        // Reescreve o horário sem a tarefa tirada.
+        try (BufferedWriter escritorNovoArq = new BufferedWriter(new FileWriter(novoArq));
+             Scanner leitorArq = new Scanner(atualArq);
+             Scanner analisadorArq = new Scanner(atualArq))
+        {
+            while (leitorArq.hasNextLine() && analisadorArq.hasNextLine())
+            {
+                if (!analisadorArq.nextLine().equals(linhaParaRemover))
+                {
+                    escritorNovoArq.write(leitorArq.nextLine());
+                    escritorNovoArq.newLine();
+                }
+                else
+                {
+                    leitorArq.nextLine();
+                }
+            }
+
+            // Substitui o arquivo de horários.
+            leitorArq.close();
+            analisadorArq.close();
+            escritorNovoArq.close();
+            if (!atualArq.delete()) throw new SaveFailedException();
+            if (!novoArq.renameTo(atualArq)) throw new SaveFailedException();
+        }
+        catch (IOException ex)
+        {
+
+        }
+        catch (SaveFailedException ex)
+        {
+            System.out.println("FFFFFFFF");
+        }
     }
 
     @Override

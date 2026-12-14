@@ -12,15 +12,12 @@ package dados;
     ESTÁ IMCOMPLETO
 */
 
-import exceptions.ConfigSaveFailedException;
-import grafico.JanelaPrincipal;
+import exceptions.SaveFailedException;
 
 import javax.swing.*;
 import java.io.*;
 import java.util.Date;
-import java.util.NoSuchElementException;
 import java.util.Scanner;
-import java.util.zip.DataFormatException;
 
 public class Config {
 
@@ -133,8 +130,8 @@ public class Config {
             leitorConfig.close(); // OBRIGATÓRIO. Caso contrário, config.csv não pode ser deletado.
 
             // Se algum desses if ativar, provavelmente o config.csv foi deletado.
-            if (!configCSV.delete()) throw new ConfigSaveFailedException();
-            if (!configCSV.createNewFile()) throw new ConfigSaveFailedException();
+            if (!configCSV.delete()) throw new SaveFailedException();
+            if (!configCSV.createNewFile()) throw new SaveFailedException();
 
             BufferedWriter recriadorConfig = new BufferedWriter(new FileWriter(configCSV));
 
@@ -152,7 +149,7 @@ public class Config {
         {
             JOptionPane.showMessageDialog(null, "Houve um erro ao de escritura das configurações e os dados não foram salvos.\nPor favor, reinstale o app.\nSe acredita que isso é um bug, reporte aos desenvolvedores.", "Erro", JOptionPane.ERROR_MESSAGE);
         }
-        catch (ConfigSaveFailedException e)
+        catch (SaveFailedException e)
         {
             JOptionPane.showMessageDialog(null, "Houve um erro ao salvar os dados não foram salvos.\nPor favor, reinstale o app.\nSe acredita que isso é um bug, reporte aos desenvolvedores.", "Erro", JOptionPane.ERROR_MESSAGE);
         }
