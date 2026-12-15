@@ -1,5 +1,7 @@
 package grafico;
 
+import funcionalidades.Semana;
+
 import javax.swing.*;
 import javax.swing.text.DefaultFormatter;
 import java.awt.*;
@@ -87,7 +89,7 @@ public class AdicionadorFixo extends JFrame implements ActionListener {
                     JOptionPane.showMessageDialog(null, "Insira o nome do horário.", "Horário sem Nome", JOptionPane.ERROR_MESSAGE);
                 }
 
-                int inicio = (int) spinnerInicio.getValue();
+                int inicio = (int) spinnerInicio.getValue() + (24 * dias.getSelectedIndex());
 
                 try
                 {
@@ -108,6 +110,7 @@ public class AdicionadorFixo extends JFrame implements ActionListener {
                     JOptionPane.showMessageDialog(null, "Houve um erro ao de escritura do horário fixo e os dados não foram salvos.\nPor favor, reinstale o app.\nSe acredita que isso é um bug, reporte aos desenvolvedores.", "Erro", JOptionPane.ERROR_MESSAGE);
                 }
 
+                ExibidorAgenda.atualizar();
                 dispose();
             }
         });

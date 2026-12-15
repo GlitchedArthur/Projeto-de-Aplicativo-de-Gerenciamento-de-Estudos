@@ -1,2 +1,0 @@
-Aqui deve ficar tanto o sistema que atribui pontos quanto o que gere a pontuação do
-usuário (se é que precisa de um, pra falar a verdade).

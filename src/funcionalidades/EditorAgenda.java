@@ -9,6 +9,7 @@ package funcionalidades;
 
 public interface EditorAgenda {
 
-    void definirHorarioComDuracao(String nome, int dificuldade, int prioridade);
-    void colocarHorariosTarefasCSV();
+    void adicionarTarefa();
+
+    void removerTarefa();
 }

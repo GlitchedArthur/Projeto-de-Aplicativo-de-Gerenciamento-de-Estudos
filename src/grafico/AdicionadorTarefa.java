@@ -132,7 +132,7 @@ public class AdicionadorTarefa extends JFrame implements ActionListener {
                     JOptionPane.showMessageDialog(null, "Houve um erro ao de escritura da tarefa e os dados não foram salvos.\nPor favor, reinstale o app.\nSe acredita que isso é um bug, reporte aos desenvolvedores.", "Erro", JOptionPane.ERROR_MESSAGE);
                 }
 
-                // As tarefa só são registradas na Agenda com horário após o preenchimento automático.
+                // As tarefas só são registradas na Agenda com horário após o preenchimento automático.
                 // Não é necessário função para coloca-los na Agenda.
 
                 dispose();

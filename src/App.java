@@ -1,4 +1,5 @@
 import dados.Config;
+import grafico.AvisoAtrasadas;
 import grafico.JanelaPrincipal; // Isso importa a classe "JanelaPrincipal, em "grafico"
 
 /*
@@ -21,5 +22,8 @@ public class App {
         if (!Config.carregarConfig()) return;
 
         JanelaPrincipal janelaPrincipal = new JanelaPrincipal();
+        grafico.ExibidorAgenda.iniciar(janelaPrincipal);
+
+        AvisoAtrasadas.verificar();
     }
 }

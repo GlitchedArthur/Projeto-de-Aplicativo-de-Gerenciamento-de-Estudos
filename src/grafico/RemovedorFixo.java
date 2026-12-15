@@ -110,6 +110,8 @@ public class RemovedorFixo extends JFrame implements ActionListener {
             escritorNovoArq.close();
             if (!atualArq.delete()) throw new SaveFailedException();
             if (!novoArq.renameTo(atualArq)) throw new SaveFailedException();
+
+            ExibidorAgenda.atualizar();
         }
         catch (IOException ex)
         {

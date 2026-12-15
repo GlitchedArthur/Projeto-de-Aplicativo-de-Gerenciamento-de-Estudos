@@ -1,25 +1,20 @@
 package grafico;
 
+import funcionalidades.preenchedor.Preenchedor;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
-public class JanelaPreenchedor extends JFrame implements ActionListener {
+public class JanelaPreenchedor implements ActionListener {
 
-    public JanelaPreenchedor() {
-        this.setLayout(new FlowLayout());
-
-        
-
-        this.setSize(500,300);
-        this.setResizable(false); // Isso impede que a tela seja máximizada, evitando que bagunce as coisas na tela.
-        this.setLocationRelativeTo(null); // Faz com que a janela apareça no centro da tela.
-        this.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE); // Faz com que fechar essa janela feche apenas essa janela.
-    }
-
+    private Preenchedor preenchedor = new Preenchedor();
     @Override
     public void actionPerformed(ActionEvent e) {
-        this.setVisible(true);
+        preenchedor.adicionarTarefa();
+        ExibidorAgenda.atualizar();
+
+        if (preenchedor.getAvisos().isEmpty()) JOptionPane.showMessageDialog(null, "Agenda preenchida!");
+        else JOptionPane.showMessageDialog(null, "Agenda preenchida, mas não coube tudo:\n" + String.join("\n", preenchedor.getAvisos()), "Faltou Espaço", JOptionPane.WARNING_MESSAGE);
     }
 }
