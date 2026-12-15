@@ -1,6 +1,7 @@
 package dados;
 
 import classesBases.HorarioFixo;
+import classesBases.Tarefa;
 import classesBases.TarefaEstudo;
 import funcionalidades.Agenda;
 import funcionalidades.Semana;
@@ -18,16 +19,14 @@ import java.util.Scanner;
     horarios.csv:      nome,dificuldade,prioridade,concluido,duracao,inicio,pontos
     horariosfixos.csv: nome,concluido,duracao,inicio,pontos
 
-    Os novos (criados sozinhos na primeira vez que salvar):
-    urgencias.csv:     nome,urgencia              (urgência de cada tarefa)
-    compromissos.csv:  nome,concluido,duracao,inicio,pontos   (horários só dessa semana)
-    semana.csv:        inicioSemana               (a segunda-feira da semana da agenda)
-
     No horarios.csv ficam duas coisas:
     - o cadastro da tarefa (duracao 0), que o AdicionadorTarefa já escreve;
     - os blocos que o preenchedor colocou na agenda (duracao maior que 0).
 
     O "inicio" segue a regra da classe Semana (dia * 24 + hora).
+
+    Infelizmente essa classe foi necessária após já ter sido implementado funcionamentos
+    assim nas classes Config e de gráfico >:(
 */
 
 public class GerenciadorCSV {

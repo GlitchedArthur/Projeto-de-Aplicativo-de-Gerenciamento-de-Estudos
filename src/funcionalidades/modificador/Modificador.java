@@ -8,6 +8,7 @@ import funcionalidades.Semana;
 import funcionalidades.sistemasPontos.SistemaPontos;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 
 /*
     Mudanças que o próprio usuário faz na agenda (ideiaModificador.txt):
@@ -38,7 +39,7 @@ public class Modificador implements EditorAgenda {
         {
             if (t.temHorario()) blocos.add(t);
         }
-        blocos.sort((a, b) -> a.getInicio() - b.getInicio());
+        blocos.sort(Comparator.comparingInt(Tarefa::getInicio));
         return blocos;
     }
 

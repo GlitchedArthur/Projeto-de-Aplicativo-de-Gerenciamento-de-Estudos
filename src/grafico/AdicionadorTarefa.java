@@ -9,9 +9,6 @@ import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
 
-/*
-    IMCOMPLETO: PRECISA DE UMA FUNÇÃO QUE ADICIONE A TAREFA AO CSV.
-*/
 
 public class AdicionadorTarefa extends JFrame implements ActionListener {
 

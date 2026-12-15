@@ -22,7 +22,7 @@ public class TarefaEstudo extends Tarefa {
 
     // Cadastro = sem horário. Bloco na agenda = com horário.
     public boolean temHorario() {
-        return duracao > 0;
+        return inicio != -1;
     }
 
     public boolean isConcluido() {

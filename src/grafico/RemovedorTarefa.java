@@ -10,9 +10,6 @@ import java.io.*;
 import java.util.NoSuchElementException;
 import java.util.Scanner;
 
-/*
-    IMCOMPLETO: PRECISA DE UMA FUNÇÃO QUE REMOVA A TAREFA DO SISTEMA E DO CSV.
-*/
 
 public class RemovedorTarefa extends JFrame implements ActionListener {
 
