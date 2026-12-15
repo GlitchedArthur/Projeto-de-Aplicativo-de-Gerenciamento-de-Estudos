@@ -1,6 +1,5 @@
 package dados;
 
-import classesBases.CompromissoSemana;
 import classesBases.HorarioFixo;
 import classesBases.TarefaEstudo;
 import funcionalidades.Agenda;
